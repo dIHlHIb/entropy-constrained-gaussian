@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the paper for the proof and the software for the exact checks."
+type: software
+title: "Exact checks for Convergence of optimal inputs for the entropy-constrained Gaussian channel"
+authors:
+  - name: dIHlHIb
+license: MIT
+preferred-citation:
+  type: report
+  title: "Convergence of optimal inputs for the entropy-constrained Gaussian channel"
+  authors:
+    - name: dIHlHIb
+  year: 2026
+  license: CC-BY-4.0

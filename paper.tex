@@ -1,0 +1,330 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.12in,right=1.12in,top=1.02in,bottom=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,color}
+\ifdefined\pdfinfoomitdate
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{/Title (Convergence of optimal inputs for the entropy-constrained Gaussian channel) /Author (dIHlHIb)}
+\fi
+\definecolor{ink}{rgb}{0.06,0.20,0.32}
+\definecolor{teal}{rgb}{0.02,0.37,0.37}
+\newcommand{\heading}[1]{\section{\color{ink}#1}}
+\newcommand{\firstpage}[2]{%
+\noindent{\color{teal}\small\bfseries\sffamily #1}\hfill{\small 24 December 2026}\par
+\vspace{3pt}\hrule height 0.7pt
+\vspace{12pt}
+\noindent{\LARGE\bfseries\color{ink}#2\par}
+\vspace{6pt}
+\noindent{\large dIHlHIb}\par
+\vspace{12pt}}
+\newcommand{\disclosure}{\par\smallskip\noindent\textbf{Authorship and review.}
+The proofs, programs and text were produced with heavy use of AI systems.
+Independent AI reviews re-derived the main proof during the research.
+No human expert or journal has reviewed this work.}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Law}{\mathcal L}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\ov}[1]{\overline{#1}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=9000
+\widowpenalty=9000
+\raggedbottom
+
+\begin{document}
+\firstpage{INFORMATION THEORY}{Convergence of optimal inputs for the\\[2pt] entropy-constrained Gaussian channel}
+\noindent
+Girish, Shamai and Telatar identified the best fixed high-SNR input for
+the real Gaussian channel under a power and an entropy constraint.
+We prove their convergence conjecture. At unit power bound and fixed
+entropy budget $0<h<\infty$, every sequence of maximizers converges
+weakly and in quadratic Wasserstein distance to their discrete Gaussian
+as the SNR $s$ tends to infinity. If $d$ is its spacing, the exponential
+decay rate of the gap from $h$ to capacity is $d^2/8$. The same convergence
+holds for feasible inputs whose gap from $h$ to mutual information has
+lower exponential rate at least $d^2/8$.
+
+\heading{Prior work and the question}
+Let $Z$ be standard normal, independent of the real input $X$. Fix
+$0<h<\infty$ and use natural logarithms. For $s>0$ put
+\[
+ Y_s=X+Z/\sqrt s,\qquad
+ C_h(s)=\sup_{\E X^2\le1,\ H(X)\le h} I(X;Y_s).
+\]
+Inputs may have countably many atoms. Here $H$ denotes discrete entropy,
+taken as infinite for a law with a nonatomic part. Rescaling the output gives the usual channel at SNR $s$.
+
+Wu and Verd\'u [1] proved convergence under a cardinality bound.
+Alvarado et al.\ [2] obtained high-SNR asymptotics for fixed finite
+constellations. Girish, Shamai and Telatar proved existence for the
+entropy constraint [3, Proposition 1]. In [4, Theorem 1] they identified
+the discrete Gaussian $X_*$ below as the best fixed input at high SNR.
+For each fixed competitor the comparison holds beyond a threshold
+that may depend on that competitor. Their theorem gives a one-sided
+exponential bound on $h-C_h(s)$, and [4, Sec.~3.2] identifies the
+discrete Gaussian as the law of largest minimum spacing when both
+constraints hold with equality.
+
+The conjecture following that theorem [4, p.~3] concerns inputs
+optimized separately at each SNR. For \emph{each} fixed $h$ as above and
+\emph{every} sequence $s_n\to\infty$, may one choose an optimizer
+arbitrarily at each $s_n$ and still obtain $X_*$ as the weak limit?
+The final slide of [5] also asks this question.
+
+The interval estimate used below follows from the Gaussian contraction
+in Calmon, Polyanskiy and Wu [6, Eq.~(18)] applied conditionally on a
+quantization cell. See also their argument between (53) and (54).
+The contribution here is to control the entropy of changing inputs
+through such cells, identify every possible limit, and obtain the
+matching converse for the capacity exponent.
+\newpage
+\heading{Statement and a competing input}
+We use the normalization of [4]. Define
+\[
+ L(u)=\log\sum_{j\in\Z}e^{-u j^2},\qquad
+ h=L(\lambda)-\lambda L'(\lambda),\qquad
+ d=(-L'(\lambda))^{-1/2},\qquad A=d^2/8 .
+\]
+Write $L=L(\lambda)$ when the argument is omitted. Let
+$\Prob(J_*=j)=e^{-\lambda j^2-L}$, $X_*=dJ_*$. The entropy as a function
+of the positive parameter $u$ has derivative $-u\Var_u(J^2)<0$ for
+these integer weights. Differentiation is justified by locally uniform
+Gaussian tails. The entropy tends to zero at infinity and is at least
+$L(u)\to\infty$ at zero. This proves existence and uniqueness of
+$\lambda=\lambda_h$. We have $d=d_h$, $\E X_*^2=1$ and $H(X_*)=h$.
+
+\begin{thm}\label{main}
+For every sequence $s\to\infty$ and every sequence of feasible
+inputs $X_s$ with $Y_s=X_s+Z/\sqrt s$, suppose
+\begin{equation}\label{exp}
+ g_s=h-I(X_s;Y_s),\qquad
+ \liminf_{s\to\infty}\frac{-\log g_s}{s}\ge A.
+\end{equation}
+Then $\Law(X_s)$ converges weakly and in $W_2$ to $\Law(X_*)$.
+In particular every sequence of maximizers has these limits. Moreover
+\[
+ \lim_{s\to\infty}-s^{-1}\log(h-C_h(s))=A.
+\]
+\end{thm}
+Here $W_2$ is the infimum of $(\E|U-V|^2)^{1/2}$ over couplings of the
+two laws. The gap is strictly positive. A nonconstant discrete input has
+positive posterior entropy since Gaussian densities are everywhere
+positive, and a constant gives zero information.
+
+\paragraph{Attainment.}
+For completeness we give the compactness argument. The second-moment
+constraint gives tightness and passes to weak limits by truncation.
+In a weak limit each finite interval partition with boundary of limit
+mass zero has entropy at most $h$. Refine along a countable dense set
+of such boundaries. The negative logarithm of the mass of the cell
+containing a random point increases to minus the logarithm of its
+singleton mass. Monotone convergence proves feasibility, including
+discreteness.
+
+For fixed $s$, the output densities $f$ converge pointwise by convolution,
+are bounded by $B=\sqrt{s/(2\pi)}$, and have second moment at most
+$1+1/s$. Integrate $-f\log f$ on compact sets by dominated convergence.
+Its positive part is at most $|y|f+e^{-1-|y|}$ by maximization over $f$,
+and its negative part at most $f\log^+B$. Both tails thus vanish
+uniformly. Output differential entropy is continuous, as is mutual
+information after subtracting the fixed noise entropy. A maximum exists.
+
+\newpage
+\paragraph{Why optimizers meet (1).}
+At $X_*$ the nearest integer to $Y_s/d$ is $J_*+N$ with $N$ the nearest
+integer to $Z/(d\sqrt s)$. Given the output, knowing $N$ determines
+$J_*$. A Gaussian tail bound and a geometric series give, for $s\ge 1$,
+\[
+ \E|N|\le 2\sum_{k\ge1}e^{-sd^2(k-1/2)^2/2}=O_h(e^{-As}).
+\]
+Comparison by relative entropy with mass proportional to $e^{-As|j|}$ yields
+\begin{equation}\label{round}
+ h-C_h(s)\le H(J_*|Y_s)\le H(N)
+ \le As\,\E|N|+\log\frac{1+e^{-As}}{1-e^{-As}}=O_h((1+s)e^{-As}).
+\end{equation}
+For a nonmaximizer one adds $C_h(s)-I(X_s;Y_s)$ to this bound.
+In particular the exponent of an approximation error matters.
+
+\heading{Entropy at a fixed spatial resolution}
+\begin{lem}\label{interval}
+For any grid of half-open intervals of length $r>0$, let $C$ be
+the integer index of the cell containing $X_s$. With
+$Q(t)=\Prob(Z\ge t)$,
+\begin{equation}\label{overlap}
+ 2Q(r\sqrt{s}/2)H(X_s|C)\le H(X_s|Y_s)\le g_s .
+\end{equation}
+\end{lem}
+\begin{proof}
+In each cell take the pointwise minimum of the two output densities
+at the endpoints. For any output value the farthest point of the
+closed cell is an endpoint. Hence this minimum lies below every
+density in the cell. Integration on the two sides of the midpoint
+gives its mass $\epsilon=2Q(r\sqrt{s}/2)$. Simulate the channel by
+an independent coin of success probability $\epsilon$. On success draw
+from the normalized minimum, using only the cell index. On failure
+draw from the residual density divided by $1-\epsilon$.
+Revealing both $C$ and the coin to the receiver can only reduce
+conditional entropy. On success the output then carries no additional
+information about the input. This proves the lower bound. The upper
+one follows from $H(X_s)\le h$.
+\end{proof}
+
+For $r$ in a compact subinterval of $(0,\infty)$, integration from
+$t=r\sqrt{s}/2$ to $t+1/t$ gives
+$2Q(t)\ge c s^{-1/2}e^{-r^2s/8}$ for $s$ large, with $c>0$ uniform.
+Thus for any fixed $0<r<d$, (1) and (3) imply
+\begin{equation}\label{cell}
+ H(X_s|C)\longrightarrow 0,\qquad H(C)\longrightarrow h
+\end{equation}
+uniformly over the grid offset, since $h-g_s\le H(X_s)\le h$.
+This controls even a cluster with arbitrarily many small atoms.
+\newpage
+
+\heading{Identification of the limit}
+By tightness take any convergent subsequence, with weak limit the law
+of $X$. We have $\E X^2\le1$. For fixed $0<r<d$ choose a grid offset
+avoiding all atoms of $X$ on boundaries. Only countably many offsets
+are excluded. Each cell probability then converges. The integer
+indices $C_s$ for $X_s$ have uniformly bounded second moments because
+$|C_s|\le 2+|X_s|/r$ when the offset belongs to $[0,r)$.
+
+\paragraph{Entropy retention.}
+For an integer variable $K$ of second moment at most $B_0$, let
+$p=\Prob(|K|>M)$. Comparing its normalized tail with weights proportional
+to $e^{-|j|}$ bounds that tail's contribution to entropy by
+\[
+ p\log(1/p)+p\log\sum_{j\in\Z} e^{-|j|}
+       +\E[|K|\,\mathbf1_{\{|K|>M\}}].
+\]
+It is zero for $p=0$ and vanishes uniformly as $M\to\infty$, since
+$p\le B_0/M^2$ and the last term is at most $B_0/M$. Entropy is
+continuous on any finite block of probabilities. Hence by (4) the
+cell index of $X$ has entropy $h$.
+
+\paragraph{Separation.}
+If two distinct support points of $X$ were closer than $d$, choose $r$
+strictly between their distance and $d$ and a permissible offset placing
+both in the interior of one cell. Disjoint open neighborhoods inside it
+each have mass at least some $\delta>0$ for all sufficiently large
+subsequence indices, by weak convergence. Within this cell the binary
+label of membership in the first neighborhood has both conditional
+probabilities at least $\delta$. Its entropy contributes at least
+$2\delta H_{\rm bin}(\delta)>0$ to $H(X_s|C_s)$, where $H_{\rm bin}$
+is binary entropy. This contradicts (4). Thus the support is
+$d$-separated and countable. Every grid above is injective on it,
+so $H(X)=h$.
+
+\paragraph{Rigidity.}
+Assign consecutive integer ranks $J$ to the ordered support. The ranks
+may be one-sided or two-sided. With any one point assigned rank zero,
+$|J|$ is bounded by the distance to that point divided by $d$. Thus
+$\E J^2<\infty$. For an independent copy,
+$|X-X'|\ge d|J-J'|$. Squaring and averaging gives
+\[
+ d^2\Var J\le\Var X\le\E X^2\le1 .
+\]
+For $b=\E J$ put $Z_b=\sum_{j\in\Z}e^{-\lambda(j-b)^2}$ and
+$Q_b(j)=e^{-\lambda(j-b)^2}/Z_b$. Nonnegativity of relative entropy
+$D(\Law(J)\Vert Q_b)$ gives
+\begin{equation}\label{rigid}
+ h=H(J)\le\lambda\Var J+\log Z_b\le\lambda/d^2+L=h ,
+\end{equation}
+where we justify the inequality $Z_b\le Z_0$ next.
+\newpage
+Expanding the periodized Gaussian gives
+\begin{equation}\label{fourier}
+ Z_b=\sqrt{\pi/\lambda}\left(1+
+       2\sum_{k\ge1} e^{-\pi^2k^2/\lambda}\cos(2\pi k b)\right).
+\end{equation}
+Indeed integration against $e^{-2\pi i k b}$ over one period unfolds to
+the Gaussian Fourier integral on $\R$, equal to
+$\sqrt{\pi/\lambda}\exp(-\pi^2 k^2/\lambda)$. The series converges
+absolutely and represents the continuous periodization by uniqueness of
+Fourier coefficients. The first harmonic forces strict inequality
+unless $b\in\Z$.
+
+Thus every inequality in (5) is an equality. In particular $J$ has
+law $Q_b$ with integral $b$, so all integer ranks occur.
+We have $\E X=0$ and $\E X^2=1$. The nonnegative difference
+$(X-X')^2-d^2(J-J')^2$ has expectation zero. Every pair of support
+points has positive product mass, so the increasing rank map gives
+$X=d(J-b)$ after centering. This is exactly the law of $X_*$.
+
+\paragraph{Convergence and the converse exponent.}
+All subsequential limits agree. The second moments converge to one
+by lower semicontinuity and the power bound. To see $W_2$ convergence
+directly, couple by inverse distribution functions at a common uniform
+variable. Weak convergence implies pointwise convergence at each
+continuity point of the limiting quantile, hence almost surely.
+The coupled variables converge in $L^1$ by their bounded second moments.
+Their inner products with the limiting variable converge to its squared
+norm by truncating that variable and using Cauchy--Schwarz on the
+remainder. Convergence of squared norms now gives $L^2$ convergence.
+
+For maximizers take any fixed $r>d$ and a cell containing $0,d$ in
+its interior. As in the separation argument the within-cell entropy
+is bounded below by a positive constant for all large $s$. By (3)
+\[
+ h-C_h(s)\ge c_r s^{-1/2}e^{-r^2s/8}.
+\]
+Let $r\downarrow d$ and combine with (2) to finish Theorem~\ref{main}.
+\hfill$\square$
+
+\heading{Limits}
+Neither uniqueness at finite $s$ nor convergence in total variation
+or of the smallest atom spacing is asserted. The hypothesis cannot be
+replaced by $g_s\to0$. Choose an integer $m>e^h$ and interpolate between
+a point mass and uniform weights on $m$ distinct points in $[0,1]$ to
+obtain entropy $h$. The fixed input has vanishing conditional entropy
+by nearest-point decoding and the finite-alphabet error bound
+$H_{\rm bin}(P_e)+P_e\log(m-1)$, obtained by revealing the error flag.
+Its law stays finitely supported.
+\newpage
+\paragraph{Scope of the literature check.}
+The conjecture and definitions were checked in the public full version
+[4] and the question in the talk [5]. The six-page ISIT proceedings
+text (DOI \texttt{10.1109/ISIT62367.2026.11654123}) was unavailable
+for direct comparison. Any changes there remain unchecked. A search
+through 24 December 2026 found no earlier proof of the moving-input
+statement. Citation indexes have gaps and delays. This search does
+not establish priority.
+
+\heading{Finite checks}
+Run \texttt{python3 reproduce.py}. Each test uses integers or rational
+arithmetic. For a nonnegative integer vector $v$ of total mass $n$, put
+$F(v)=n^n/\prod_i v_i^{v_i}$ with $0^0=1$. For $n>0$ this is
+$\exp(nH(v/n))$. Use rows given by shifts of $(1,4,6,4,1)/16$.
+For prior integer weights $w_i$ and integer channel entries $a_{iy}$
+before division by 16, the overlap bound becomes exactly
+\[
+ \prod_y F((w_i a_{iy})_i)\ \ge\
+ F(w)^{\sum_y\min_i a_{iy}} .
+\]
+The program checks this inequality and the endpoint minimum in
+1,314 cases. It also checks 5,670 rank comparisons and 4,748
+nearby pairs on shifted grids. As a control, put mass $1/k$ uniformly
+on $2^k$ equally spaced positive points up to $1/k$, with the remainder
+at zero. The power is at most $1/k^3$, but the weighted entropy within
+the small component is one bit. These tests illustrate the need for
+(3). The Gaussian integrals and the limits are proved analytically.
+\disclosure
+\section*{\color{ink}References}
+\begingroup\small
+\def\refitem#1{\par\noindent\hangindent=1.8em\makebox[1.8em][l]{[#1]}}
+\refitem{1} Y. Wu and S. Verd\'u. The impact of constellation cardinality on Gaussian channel capacity. Allerton, 2010. DOI \texttt{10.1109/ALLERTON.2010.5706965}.
+\refitem{2} A. Alvarado, F. Br\"annstr\"om, E. Agrell and T. Koch. High-SNR asymptotics of mutual information for discrete constellations with applications to BICM. IEEE Trans.\ Inf.\ Theory, 2014. \texttt{arXiv:1212.6526}.
+\refitem{3} A. Girish, S. Shamai and E. Telatar. On entropy-constrained Gaussian channel capacity via the moment problem. ISIT, 2025. \texttt{arXiv:2501.13814}.
+\refitem{4} A. Girish, S. Shamai and E. Telatar. High signal-to-noise ratio asymptotics of entropy-constrained Gaussian channel capacity. \texttt{arXiv:2601.09864v1}, 2026.
+\refitem{5} A. Girish. ISIT presentation of [4], 29 June 2026, final frame 8/8, PDF p.~53.\newline\texttt{adwaygirish.github.io/files/talks/isit2026\_ent-const-cap.pdf}.
+\refitem{6} F. P. Calmon, Y. Polyanskiy and Y. Wu. Strong data processing inequalities for input constrained additive noise channels. \texttt{arXiv:1512.06429}.
+\par\endgroup
+\IfFileExists{rate.tex}{\input{rate.tex}}{}
+\end{document}

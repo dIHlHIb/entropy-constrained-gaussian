@@ -1,0 +1,100 @@
+\clearpage
+\appendix
+\heading{A quantitative bound for optimizers}
+\noindent{\color{teal}\bfseries Optional result.}
+An independent AI review also checked this proof.
+Theorem~\ref{main} does not depend on it.
+
+\begin{prop}
+Fix $h$ as in Theorem~\ref{main}. For every choice of exact maximizers,
+\[
+ W_2(\Law(X_s),\Law(X_*))=O_h((\log s/s)^{1/4}).
+\]
+\end{prop}
+\begin{proof}
+Suppress the index on $X_s$ and write
+$\tau=(\log s)/s$, $\eta=128\tau/d$, $R=d-\eta$, $r=d-2\eta$.
+Take $s$ sufficiently large that $r>d/2$. Constants may depend on $h$.
+For every grid of width $R$, (2), (3) and the tail estimate following (3)
+give
+\[
+ H(X|C)\le C_h' s^{3/2} e^{-(d^2-R^2)s/8}
+           =O_h(s^{-29/2}),
+\]
+since $(d^2-R^2)/8\ge d\eta/8=16\tau$.
+
+\paragraph{Extracting separated atoms.}
+Use $N=\lceil R/\eta\rceil$ grids, with offsets $jR/N$, $0\le j<N$.
+In each grid choose a most likely atom in each occupied cell. Such an
+atom exists because the masses are summable. The mass lost is at most
+$H(X|C)$, since the largest conditional probability $a$ satisfies
+$1-a\le-\log a\le H$ for the cell law. Let $G$ be the event that $X$
+was chosen on every grid. Its complement has probability
+$p=O_h(s^{-13})$ by the union bound and $N=O_h(s)$. Two points $x<y$
+with $y-x<r$ lie together in some cell. Indeed $(y-R,x]$ has length
+greater than $\eta$ and contains a left endpoint of the combined
+mesh $R/N\le\eta$. Hence the retained set is $r$-separated.
+
+Let $V$ have the law of $X$ given $G$. For one of the grids,
+$\E C^2=O_h(1)$. Using comparison with the integer weights
+$e^{-|j|}$ on discard,
+\[
+\begin{split}
+ p H(X|G^c)&\le p H(C|G^c)+H(X|C)\\
+ &\le p\log\sum_j e^{-|j|}+\sqrt{p\,\E C^2}+H(X|C).
+\end{split}
+\]
+The first inequality uses
+$pH(X|C,G^c)\le H(X|C,\mathbf1_G)\le H(X|C)$.
+Terms on null events count as zero. Since $H(X)\ge h-g_s$, the chain
+rule for $\mathbf1_G$ and $H_{\rm bin}(p)=O_h(s^{-12})$ give
+\[
+ H(V)\ge h-O_h(s^{-6}),\qquad \E V^2\le(1-p)^{-1}.
+\]
+\newpage
+\paragraph{Rigidity with an error term.}
+Order the retained atoms as before and translate the integer ranks $J$
+so $b=\E J\in[-1/2,1/2]$. For independent copies let
+$a=V-V'$ and $c=r(J-J')$. They have the same sign and $|a|\ge|c|$.
+Taking expectations of $(a-c)^2\le a^2-c^2$ gives
+\[
+ 0\le\Var(V-rJ)\le\Var V-r^2\Var J.
+\]
+In particular $\Var J\le (1-p)^{-1}/r^2=d^{-2}+O_h(\tau)$.
+Set $P=\Law(J)$. By direct expansion,
+\[
+ D(P\Vert Q_b)+L-\log Z_b
+       =\lambda(\Var J-d^{-2})+h-H(V).
+\]
+The left side consists of two nonnegative terms. The right side is
+at most $O_h(\tau)$. The first harmonic of (6), together with
+$1-\cos(2\pi b)\ge 8b^2$ on this interval, gives
+$L-\log Z_b\ge (Z_0-Z_b)/Z_0\ge c_h b^2$ for some $c_h>0$.
+It follows that $b^2=O_h(\tau)$ and $\Var J\ge d^{-2}-O_h(s^{-6})$.
+The same expansion with $Q_0$ uses $\E J^2=\Var J+b^2$, giving
+$D(P\Vert Q_0)=O_h(\tau)$.
+
+Now $\Var V\ge r^2\Var J\ge 1-O_h(\tau)$. Since
+$(1-p)\E V^2+\E[X^2\mathbf1_{G^c}]\le1$, both $(\E V)^2$ and the
+discarded second moment are $O_h(\tau)$. Thus
+$\E|V-rJ|^2=O_h(\tau)$ by the variance inequality and the estimate on
+$b$. Replacing $r$ by $d$ preserves this bound because $d-r=O_h(\tau)$
+and $\E J^2=O_h(1)$. Keep $X$ on $G$ and resample independently from
+$\Law(V)$ on discard. This couples $X,V$ at squared cost at most
+$2\E[X^2\mathbf1_{G^c}]+2p\E V^2=O_h(\tau)$.
+
+\paragraph{Matching integer masses.}
+Put $B(j)=j^2\operatorname{sgn}(P(j)-Q_0(j))$, $U=B-\E_{Q_0}B$.
+For $0<t\le\lambda/2$ one has
+$\log\E_{Q_0}e^{tU}\le C_h''t^2$ uniformly in the signs, by
+$e^x\le1+x+x^2e^{|x|}/2$ and the finite Gaussian moment
+$\E_{Q_0}[(1+J^4)e^{\lambda J^2/2}]$.
+Taking relative entropy against the normalized tilt $e^{tU}Q_0$ yields
+\[
+ \sum_j j^2|P(j)-Q_0(j)|\le D(P\Vert Q_0)/t+C_h''t=O_h(\sqrt\tau)
+\]
+at $t=\sqrt\tau$. Match common mass on the diagonal and couple the
+remainders arbitrarily. Since $(i-j)^2\le2i^2+2j^2$, the squared
+cost is at most twice the displayed sum. Scaling by $d$ and applying
+the triangle inequality through $V,dJ$ proves the result.
+\end{proof}
